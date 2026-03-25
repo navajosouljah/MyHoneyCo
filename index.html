@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyHoneyCo — Functional Mushroom Honey & Mind Release</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --dark: #1A1410;
+      --gold: #D4A054;
+      --gold-hover: #C8903E;
+      --gold-muted: rgba(212, 160, 84, 0.25);
+      --purple: #7B5DA0;
+      --purple-muted: rgba(123, 93, 160, 0.1);
+      --bg: #F5EDE0;
+      --bg-alt: #EDE5D8;
+      --card: #FFFFFF;
+      --border: #E0D5C8;
+      --text: #1A1410;
+      --text-muted: #6B5E57;
+      --text-faint: #9A8E85;
+      --cream: #F5EDE0;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--text); line-height: 1.6; background: var(--bg); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(26,20,16,0.95); backdrop-filter: blur(12px);
+      padding: 0 3rem; height: 64px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(212,160,84,0.12);
+    }
+    .logo { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--cream); text-decoration: none; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--cream); font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-cta { color: var(--gold) !important; font-weight: 600 !important; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 6rem 0; }
+    .section-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 4px; color: var(--gold); font-weight: 600; margin-bottom: 1rem; }
+    .section-title { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 400; color: var(--text); line-height: 1.15; margin-bottom: 1rem; }
+    .section-sub { color: var(--text-muted); font-size: 1rem; max-width: 560px; line-height: 1.7; }
+    .section-head { margin-bottom: 3.5rem; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-sub { margin: 0 auto; }
+
+    /* ── BUTTONS ── */
+    .btn { display: inline-block; padding: 0.85rem 2rem; text-decoration: none; font-weight: 600; font-size: 0.82rem; transition: all 0.3s; cursor: pointer; border: none; text-transform: uppercase; letter-spacing: 1.5px; font-family: var(--sans); border-radius: 2px; }
+    .btn-gold { background: var(--gold); color: var(--dark); }
+    .btn-gold:hover { background: var(--gold-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,160,84,0.3); }
+    .btn-outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
+    .btn-outline:hover { background: rgba(212,160,84,0.1); transform: translateY(-2px); }
+    .btn-dark-outline { background: transparent; color: var(--dark); border: 1.5px solid var(--dark); }
+
+    /* ── HERO ── */
+    .hero { padding: 8rem 0 5rem; display: flex; align-items: center; gap: 4rem; }
+    .hero-text { flex: 1; max-width: 620px; }
+    .hero-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 4px; color: var(--gold); font-weight: 600; margin-bottom: 1.5rem; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.1; margin-bottom: 1.5rem; font-weight: 400; }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-desc { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 2.5rem; line-height: 1.7; max-width: 500px; }
+    .hero-btns { display: flex; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .hero-checks { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    .hero-checks span { display: flex; align-items: center; gap: 0.4rem; }
+    .check-icon { color: var(--gold); font-weight: 700; }
+    .hero-visual { flex: 1; display: flex; justify-content: center; }
+    .hero-product { width: 420px; max-width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(26,20,16,0.15); }
+    .hero-product img { width: 100%; height: auto; display: block; }
+
+    /* ── TRUST BAR ── */
+    .trust-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.1rem 0; display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted); }
+    .trust-item { display: flex; align-items: center; gap: 0.5rem; }
+    .trust-item .ti { color: var(--gold); font-size: 1rem; }
+
+    /* ── WHY HONEY ── */
+    .why-honey { border-bottom: 1px solid var(--border); background: var(--bg-alt); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .why-card { padding: 2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); transition: border-color 0.3s, box-shadow 0.3s; }
+    .why-card:hover { border-color: rgba(212,160,84,0.4); box-shadow: 0 8px 24px rgba(26,20,16,0.06); }
+    .why-num { font-family: var(--serif); font-size: 3rem; color: var(--gold-muted); font-style: italic; line-height: 1; margin-bottom: 1rem; }
+    .why-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text); }
+    .why-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+    .why-stat { text-align: center; margin-top: 3rem; padding: 2rem; border: 1px solid var(--gold-muted); border-radius: 10px; background: var(--card); }
+    .why-stat .big { font-family: var(--serif); font-size: 3.5rem; color: var(--gold); font-weight: 400; }
+    .why-stat p { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+
+    /* ── PRODUCTS ── */
+    .products { border-bottom: 1px solid var(--border); }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+    .product-card:hover { transform: translateY(-4px); border-color: rgba(212,160,84,0.4); box-shadow: 0 12px 32px rgba(26,20,16,0.08); }
+    .product-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; }
+    .product-card:nth-child(1) .product-img { background: linear-gradient(135deg, #2A2018, #3A2E20); }
+    .product-card:nth-child(2) .product-img { background: linear-gradient(135deg, #2E2218, #3E3020); }
+    .product-card:nth-child(3) .product-img { background: linear-gradient(135deg, #382A20, #4A3828); }
+    .product-badge { position: absolute; top: 1rem; left: 1rem; background: var(--gold); color: var(--dark); padding: 0.2rem 0.7rem; border-radius: 3px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .product-body { padding: 1.5rem; }
+    .product-type { font-size: 0.68rem; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .product-body h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; margin-bottom: 0.5rem; color: var(--text); }
+    .product-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6; }
+    .compound-list { list-style: none; margin-bottom: 1.25rem; }
+    .compound-list li { font-size: 0.85rem; color: var(--text-muted); padding: 0.2rem 0; display: flex; align-items: center; gap: 0.5rem; }
+    .compound-list li::before { content: ''; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+    .compound-list .compound-name { color: var(--text); font-weight: 600; }
+    .card-divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+    .price-row { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.25rem; }
+    .price-main { font-family: var(--serif); font-size: 1.5rem; color: var(--text); }
+    .price-compare { font-size: 0.85rem; color: var(--text-faint); text-decoration: line-through; }
+    .price-save { font-size: 0.78rem; color: var(--gold); margin-bottom: 1rem; }
+    .card-cta { display: block; width: 100%; padding: 0.85rem; background: var(--gold); color: var(--dark); border: none; border-radius: 3px; font-family: var(--sans); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: background 0.2s; text-align: center; text-decoration: none; }
+    .card-cta:hover { background: var(--gold-hover); }
+
+    /* ── DAILY PROTOCOL ── */
+    .protocol { border-bottom: 1px solid var(--border); background: var(--bg-alt); }
+    .protocol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .protocol-card { text-align: center; padding: 2.5rem 1.5rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+    .protocol-time { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); font-weight: 600; margin-bottom: 0.75rem; }
+    .protocol-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .protocol-card h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; margin-bottom: 0.5rem; color: var(--text); }
+    .protocol-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── MIND RELEASE (stays dark — intentional contrast) ── */
+    .mind-release { background: var(--dark); color: var(--cream); border-bottom: 1px solid var(--border); padding: 6rem 0; }
+    .mind-release .section-label { color: var(--gold); }
+    .mind-release .section-title { color: var(--cream); }
+    .mr-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .mr-text .legal-badge { display: inline-block; padding: 0.4rem 1rem; border: 1px solid var(--purple); border-radius: 3px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--purple); margin-bottom: 1.5rem; }
+    .mr-text p { font-size: 0.95rem; color: rgba(245,237,224,0.6); line-height: 1.7; margin-bottom: 1.25rem; }
+    .mr-text .mr-price { font-family: var(--serif); font-size: 1.8rem; color: var(--cream); margin-bottom: 0.25rem; }
+    .mr-text .mr-price span { font-family: var(--sans); font-size: 0.9rem; color: rgba(245,237,224,0.6); }
+    .mr-links { display: flex; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .mr-links a { font-size: 0.82rem; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+    .dosing-panel { background: #241E18; border: 1px solid #3A3028; border-radius: 10px; overflow: hidden; }
+    .dosing-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid #3A3028; }
+    .dosing-header h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--cream); }
+    .dosing-header p { font-size: 0.8rem; color: rgba(245,237,224,0.4); margin-top: 0.25rem; }
+    .dose-row { display: grid; grid-template-columns: 120px 80px 1fr; padding: 1rem 1.5rem; border-bottom: 1px solid #3A3028; align-items: center; font-size: 0.88rem; }
+    .dose-row:last-child { border-bottom: none; }
+    .dose-level { font-weight: 600; color: var(--cream); }
+    .dose-qty { color: var(--gold); font-weight: 600; }
+    .dose-effect { color: rgba(245,237,224,0.6); }
+    .dose-row.active-dose { background: var(--purple-muted); }
+    .ssri-warning { margin-top: 1rem; padding: 1rem 1.5rem; border: 1px solid rgba(212,160,84,0.3); border-radius: 6px; font-size: 0.8rem; color: rgba(245,237,224,0.4); line-height: 1.6; }
+    .ssri-warning strong { color: var(--gold); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { border-bottom: 1px solid var(--border); background: var(--bg-alt); }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .testimonial-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; }
+    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial-card .quote { font-size: 0.95rem; color: var(--text-muted); font-style: italic; line-height: 1.7; margin-bottom: 1.5rem; }
+    .t-product { display: inline-block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); font-weight: 600; padding: 0.2rem 0.6rem; border: 1px solid var(--gold-muted); border-radius: 3px; margin-bottom: 1rem; }
+    .author-name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+    .author-detail { font-size: 0.78rem; color: var(--text-faint); }
+
+    /* ── FAQ ── */
+    .faq { border-bottom: 1px solid var(--border); }
+    .faq-list { max-width: 740px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; background: none; border: none; padding: 1.4rem 0; font-size: 1rem; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; font-family: var(--sans); transition: color 0.2s; }
+    .faq-q:hover { color: var(--gold); }
+    .faq-icon { font-size: 1.4rem; font-weight: 300; color: var(--gold); flex-shrink: 0; margin-left: 1rem; transition: transform 0.3s; }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-item.active .faq-a { max-height: 300px; }
+    .faq-a p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; padding-bottom: 1.4rem; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner { background: var(--gold); padding: 5rem 0; text-align: center; }
+    .cta-banner h2 { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--dark); font-weight: 400; margin-bottom: 0.75rem; line-height: 1.2; }
+    .cta-banner p { color: rgba(26,20,16,0.7); font-size: 0.95rem; margin-bottom: 2rem; }
+    .cta-banner-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER (stays dark) ── */
+    footer { background: var(--dark); color: var(--cream); padding: 5rem 0 2rem; border-top: none; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 3rem; }
+    .footer-brand-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--cream); }
+    .footer-brand p { color: rgba(245,237,224,0.4); font-size: 0.85rem; line-height: 1.6; }
+    .footer-social { display: flex; gap: 1rem; margin-top: 1rem; }
+    .footer-social a { color: rgba(245,237,224,0.4); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-social a:hover { color: var(--cream); }
+    .footer-col h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); font-weight: 600; margin-bottom: 1.25rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a { color: rgba(245,237,224,0.4); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--cream); }
+    .nl-form { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+    .nl-form input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #3A3028; background: transparent; color: var(--cream); font-size: 0.85rem; outline: none; font-family: var(--sans); border-radius: 2px; }
+    .nl-form input::placeholder { color: rgba(245,237,224,0.4); }
+    .nl-form input:focus { border-color: var(--gold); }
+    .nl-form button { width: 100%; padding: 0.75rem; border: none; background: var(--gold); color: var(--dark); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; font-family: var(--sans); border-radius: 2px; transition: background 0.2s; }
+    .nl-form button:hover { background: var(--gold-hover); }
+    .footer-bottom { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #3A3028; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(245,237,224,0.4); flex-wrap: wrap; gap: 1rem; }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { color: rgba(245,237,224,0.4); text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--cream); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .container { padding: 0 1.5rem; }
+      section { padding: 4rem 0; }
+      .hero { flex-direction: column; padding: 6rem 0 3rem; gap: 2rem; }
+      .hero-visual { display: none; }
+      .why-grid, .protocol-grid { grid-template-columns: 1fr; }
+      .mr-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .dose-row { grid-template-columns: 100px 60px 1fr; font-size: 0.82rem; padding: 0.8rem 1rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .trust-bar { gap: 1.5rem; padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">MyHoney<span>Co.</span></a>
+    <ul class="nav-links">
+      <li><a href="#science">The Science</a></li>
+      <li><a href="#products">Honey</a></li>
+      <li><a href="#mind-release">Mind Release</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#products" class="nav-cta">Subscribe &amp; Save</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════════════════════════════════════ HERO ════════════════════════════════════════ -->
+  <div class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-label">Functional Wellness. Intelligently Delivered.</p>
+        <h1>85% of Your Lion's Mane Never Reaches Your Bloodstream. <em>We Fixed That.</em></h1>
+        <p class="hero-desc">Functional mushroom extracts in raw honey. Up to 10x better absorption than capsules. GMP-certified. Third-party lab tested every batch.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn btn-gold">Shop Honey</a>
+          <a href="#mind-release" class="btn btn-outline">Explore Mind Release</a>
+        </div>
+        <div class="hero-checks">
+          <span><span class="check-icon">&#10003;</span> No fillers. No synthetics.</span>
+          <span><span class="check-icon">&#10003;</span> Ships in 2 business days</span>
+          <span><span class="check-icon">&#10003;</span> Pause or cancel anytime</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-product">
+          <img src="WhatsApp Image 2026-03-24 at 16.56.56 (4).jpeg" alt="MyHoneyCo Lion's Mane Focus — Pure Honey Sticks">
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="ti">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9/5 — 300+ verified reviews</div>
+    <div class="trust-item"><span class="ti">&#9650;</span> Up to 10x bioavailability vs. capsules</div>
+    <div class="trust-item"><span class="ti">&#128300;</span> Third-party lab tested every batch</div>
+    <div class="trust-item"><span class="ti">&#9745;</span> GMP-certified manufacturing</div>
+  </div>
+
+  <!-- ════════════════════════════════════════ WHY HONEY ════════════════════════════════════════ -->
+  <section class="why-honey" id="science">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">The Science</p>
+        <h2 class="section-title">Why Honey Changes Everything.</h2>
+        <p class="section-sub">Standard capsules deliver roughly 15% of active compounds to your bloodstream. The rest is destroyed or never absorbed. Honey solves this at the mechanism level.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <h3>Better Absorption</h3>
+          <p>Honey's glucose and fructose profile widens intestinal pathways, allowing bioactive compounds to pass through the gut wall more readily than capsule formats. Published research documents up to a 10-fold improvement.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <h3>Natural Preservation</h3>
+          <p>Honey's oligosaccharides form a protective matrix around mushroom extracts, shielding them from stomach acid degradation. What you swallow is what you absorb. Potency at purchase reflects potency at consumption.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">03</div>
+          <h3>3,000 Years of Proof</h3>
+          <p>Ayurvedic medicine classified honey as <em>Yogavahi</em> — that which carries and enhances. Traditional Chinese Medicine documented honey-based delivery over 2,000 years ago. Modern research confirmed what ancient medicine knew.</p>
+        </div>
+      </div>
+      <div class="why-stat">
+        <div class="big">10x</div>
+        <p>Published research documents up to a 10-fold improvement in bioavailability<br>from honey delivery compared to standard oral capsule administration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ PRODUCTS ════════════════════════════════════════ -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">Functional Honey</p>
+        <h2 class="section-title">Honey That Actually Does Something.</h2>
+        <p class="section-sub">Each formulation is built around a specific outcome. Dual-extracted fruiting body mushrooms — not mycelium-on-grain. Dosed to work, not to decorate a label.</p>
+      </div>
+      <div class="product-grid">
+
+        <!-- FOCUS -->
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-badge">Cognitive</span>
+            &#127855;
+          </div>
+          <div class="product-body">
+            <div class="product-type">Lion's Mane Honey</div>
+            <h3>Focus</h3>
+            <p class="product-desc">Sustained mental clarity without the crash. Lion's Mane extract in raw honey — stimulating NGF production and supporting neuroplasticity.</p>
+            <ul class="compound-list">
+              <li><span class="compound-name">Lion's Mane</span> — Nerve Growth Factor stimulation</li>
+              <li>Cognitive clarity &amp; memory formation</li>
+              <li>Raw honey base — enzymatic activity preserved</li>
+            </ul>
+            <hr class="card-divider">
+            <div class="price-row">
+              <span class="price-main">$21.24</span>
+              <span class="price-compare">$24.99</span>
+            </div>
+            <div class="price-save">Subscribe &amp; save 15% &middot; 10 honey sticks</div>
+            <a href="#" class="card-cta">Add to Cart — Focus</a>
+          </div>
+        </div>
+
+        <!-- RECOVERY -->
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-badge">Performance</span>
+            &#127855;
+          </div>
+          <div class="product-body">
+            <div class="product-type">Men's Health Honey</div>
+            <h3>Recovery</h3>
+            <p class="product-desc">Faster recovery. Less soreness. Better training capacity. Three compounds addressing performance, stress, and vitality simultaneously.</p>
+            <ul class="compound-list">
+              <li><span class="compound-name">Cordyceps</span> — Athletic performance &amp; oxygen utilization</li>
+              <li><span class="compound-name">Ashwagandha</span> — Cortisol management &amp; stress response</li>
+              <li><span class="compound-name">Tongkat Ali</span> — Testosterone support &amp; vitality</li>
+            </ul>
+            <hr class="card-divider">
+            <div class="price-row">
+              <span class="price-main">$21.24</span>
+              <span class="price-compare">$24.99</span>
+            </div>
+            <div class="price-save">Subscribe &amp; save 15% &middot; 10 honey sticks</div>
+            <a href="#" class="card-cta">Add to Cart — Recovery</a>
+          </div>
+        </div>
+
+        <!-- STACK BUNDLE -->
+        <div class="product-card" style="border-color: var(--gold);">
+          <div class="product-img" style="background: linear-gradient(135deg, #2A2418, #3A3220);">
+            <span class="product-badge" style="background: var(--dark); color: var(--cream);">Best Value</span>
+            &#9878;
+          </div>
+          <div class="product-body">
+            <div class="product-type">Focus + Recovery Stack</div>
+            <h3>The Daily Stack</h3>
+            <p class="product-desc">Morning clarity. Evening recovery. Both products in one subscription. The complete daily protocol for men who take their performance seriously.</p>
+            <ul class="compound-list">
+              <li><span class="compound-name">Morning:</span> Focus honey in coffee or straight</li>
+              <li><span class="compound-name">Evening:</span> Recovery honey with tea or post-workout</li>
+              <li>Full-spectrum cognitive + physical support</li>
+            </ul>
+            <hr class="card-divider">
+            <div class="price-row">
+              <span class="price-main">$39.99</span>
+              <span class="price-compare">$49.98</span>
+            </div>
+            <div class="price-save">Subscribe &amp; save 20% &middot; 20 honey sticks</div>
+            <a href="#" class="card-cta">Add to Cart — Daily Stack</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ DAILY PROTOCOL ════════════════════════════════════════ -->
+  <section class="protocol">
+    <div class="container">
+      <div class="section-head center">
+        <p class="section-label">Your Daily Protocol</p>
+        <h2 class="section-title">Drops Into the Routine You Already Have.</h2>
+      </div>
+      <div class="protocol-grid">
+        <div class="protocol-card">
+          <div class="protocol-time">Morning</div>
+          <div class="protocol-icon">&#9749;</div>
+          <h3>Focus Honey</h3>
+          <p>Squeeze into your coffee, stir into tea, or take it straight. One stick. Sustained clarity through the first half of your day.</p>
+        </div>
+        <div class="protocol-card">
+          <div class="protocol-time">Evening</div>
+          <div class="protocol-icon">&#127769;</div>
+          <h3>Recovery Honey</h3>
+          <p>Post-workout or before bed. Cordyceps for repair. Ashwagandha for stress. Wake up with less soreness, more capacity.</p>
+        </div>
+        <div class="protocol-card">
+          <div class="protocol-time">Intentional</div>
+          <div class="protocol-icon">&#10024;</div>
+          <h3>Mind Release</h3>
+          <p>When you want to go deeper. A tiered dosing experience for clarity, creativity, and expanded awareness. On your terms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ MIND RELEASE ════════════════════════════════════════ -->
+  <section class="mind-release" id="mind-release">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">Mind Release</p>
+        <h2 class="section-title">Mushroom Metabolites. Not Mushrooms.</h2>
+      </div>
+      <div class="mr-layout">
+        <div class="mr-text">
+          <div class="legal-badge">&#9745; Legal in 48 States &middot; No Psilocybin &middot; No Psilocin &middot; No THC</div>
+          <p>Mind Release gummies are built around isolated mushroom metabolites — the active compounds extracted from functional mushrooms. More targeted. More bioavailable. A cleaner, more intentional experience than whole mushroom products.</p>
+          <p>400mg proprietary mushroom metabolite blend per gummy. Third-party lab tested. Certificates of analysis available for every batch. Age-verified at 21+.</p>
+          <div class="mr-price">$59.99 <span>/ 10 gummies</span></div>
+          <div class="price-save">Subscribe at $50.99 &middot; Save 15%</div>
+          <div style="margin-top: 1.5rem;">
+            <a href="#" class="btn btn-gold">Add to Cart — Mind Release</a>
+          </div>
+          <div class="mr-links">
+            <a href="#">View Lab Reports &amp; COAs</a>
+            <a href="#">View Full Ingredients</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="dosing-panel">
+            <div class="dosing-header">
+              <h3>Tiered Dosing Panel</h3>
+              <p>Start low. Find your level. Every experience is personal.</p>
+            </div>
+            <div class="dose-row">
+              <span class="dose-level">Microdose</span>
+              <span class="dose-qty">1 gummy</span>
+              <span class="dose-effect">Subtle mood lift, light creativity, social ease</span>
+            </div>
+            <div class="dose-row">
+              <span class="dose-level">Moderate</span>
+              <span class="dose-qty">2 gummies</span>
+              <span class="dose-effect">Noticeable relaxation, heightened sensory awareness</span>
+            </div>
+            <div class="dose-row active-dose">
+              <span class="dose-level">Active</span>
+              <span class="dose-qty">4 gummies</span>
+              <span class="dose-effect">Significant experiential shift, deep relaxation, creative flow</span>
+            </div>
+            <div class="dose-row">
+              <span class="dose-level">Full</span>
+              <span class="dose-qty">6+ gummies</span>
+              <span class="dose-effect">Full experiential range — experienced users, intentional settings</span>
+            </div>
+          </div>
+          <div class="ssri-warning">
+            <strong>&#9888; Important:</strong> If you are currently taking SSRIs or other serotonin-modulating medications, consult your healthcare provider before use. Do not combine with alcohol. Adults 21+ only.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ TESTIMONIALS ════════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">What People Say</p>
+        <h2 class="section-title">Don't Take Our Word for It.</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="t-product">Focus Honey</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="quote">"I've been taking Lion's Mane capsules for two years. Switched to Focus three months ago and the difference is night and day. My afternoon slump is gone. I genuinely feel it working by day three."</p>
+          <div class="author-name">David R.</div>
+          <div class="author-detail">41, father of 2 &middot; Subscribed 3 months</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-product">Recovery Honey</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="quote">"I train five days a week. Recovery has cut my soreness in half. I take it after my evening session with tea. My sleep improved within two weeks. My wife noticed before I did."</p>
+          <div class="author-name">Marcus T.</div>
+          <div class="author-detail">38, competitive athlete &middot; Subscribed 4 months</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-product">Mind Release</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="quote">"What I trust most is that they tell you exactly what's in it and why. No mystery blend. The dosing panel is accurate — started at one, worked up to four. Exactly as described."</p>
+          <div class="author-name">Jordan W.</div>
+          <div class="author-detail">One-time buyer, now subscribed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ FAQ ════════════════════════════════════════ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">FAQ</p>
+        <h2 class="section-title">Questions? Answered.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">How is this different from the Lion's Mane capsules I already take?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Standard Lion's Mane capsules have roughly 15% oral bioavailability — 85% of the active compound never reaches your bloodstream. Honey acts as a bioactive carrier that widens intestinal absorption pathways, protects compounds from stomach acid degradation, and begins enzymatic pre-processing before the compound reaches its absorption site. Published research documents up to a 10-fold improvement in bioavailability compared to standard capsule delivery.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is Mind Release actually legal?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Yes. Mind Release contains a proprietary mushroom metabolite blend. It contains no psilocybin, no psilocin, and no THC — the specific compounds regulated under federal Schedule I classification. It is legal in 48 U.S. states (unavailable in West Virginia and South Dakota). All sales are age-verified at 21+. Lab reports and certificates of analysis are available for every batch.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What does "mushroom metabolite" actually mean?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Metabolites are the active compounds extracted from functional mushrooms — not the mushroom itself, but the specific molecules that produce the effect. They're more targeted and bioavailable than whole mushroom powder or mycelium-on-grain products. Mind Release uses a 400mg proprietary blend per gummy.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I take this with other supplements or medications?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>The functional honey line (Focus and Recovery) is a dietary supplement and is generally well-tolerated alongside other supplements. For Mind Release: if you are currently taking SSRIs or other serotonin-modulating medications, consult your healthcare provider before use. SSRI interaction warnings are included with all Mind Release products.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you have lab reports I can see?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Yes. Every batch is third-party tested. Lab reports and certificates of analysis are maintained for all SKUs and are available on our website. All products are manufactured in GMP-certified facilities. Transparency is non-negotiable.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long until I feel results from the honey?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Most customers report felt efficacy within two to four weeks of consistent daily use. The compounds in Focus and Recovery build over time — Lion's Mane supports NGF production cumulatively, and Ashwagandha's cortisol management benefits are strongest with sustained use. Mind Release effects are experienced within the same session.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I cancel my subscription anytime?<span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Yes. Pause, skip, or cancel anytime from your account page. No fees, no commitment, no hoops. Subscription saves you 15-20% on every order with free shipping on orders over $60.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════ CTA BANNER ════════════════════════════════════════ -->
+  <div class="cta-banner">
+    <div class="container">
+      <h2>What You Put In Determines What You Get Out.</h2>
+      <p>Start with honey. Explore Mind Release. Subscribe and save.</p>
+      <div class="cta-banner-btns">
+        <a href="#products" class="btn btn-dark-outline">Shop Honey</a>
+        <a href="#mind-release" class="btn btn-dark-outline">Shop Mind Release</a>
+      </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ FOOTER ════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-name">MyHoneyCo.</div>
+          <p>Functional honey and mushroom metabolite gummies. Ancient delivery. Modern precision.</p>
+          <div class="footer-social">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#">Focus Honey</a></li>
+            <li><a href="#">Recovery Honey</a></li>
+            <li><a href="#">The Daily Stack</a></li>
+            <li><a href="#">Mind Release</a></li>
+            <li><a href="#">Subscribe &amp; Save</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">The Science</a></li>
+            <li><a href="#">Lab Reports</a></li>
+            <li><a href="#">Wholesale Inquiries</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Stay in the Loop</h4>
+          <p style="font-size:0.82rem;color:var(--cream-40);margin-bottom:0.75rem;">Get our bioavailability research brief, new product launches, and subscriber-only offers.</p>
+          <form class="nl-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed!';this.querySelector('input').value='';">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MyHoneyCo. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">FDA Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!wasActive) item.classList.add('active');
+      });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+
+</body>
+</html>
